@@ -1363,7 +1363,7 @@ export function App() {
 
   return (
     <div
-      className="flex h-screen w-screen flex-col overflow-hidden"
+      className="flex h-[100dvh] w-screen flex-col overflow-hidden pb-[env(safe-area-inset-bottom,0px)]"
       onDragEnter={onDragEnter}
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes('Files')) e.preventDefault();
