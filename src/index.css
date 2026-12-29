@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-[#e6eaf0] text-slate-900 dark:bg-[#141920] dark:text-slate-100;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Hide tab strip scrollbar cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Chrome-style active tab curved bottom flares */
+.chrome-tab-active {
+  position: relative;
+}
+.chrome-tab-active::before,
+.chrome-tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+.chrome-tab-active::before {
+  left: -10px;
+  border-bottom-right-radius: 10px;
+  box-shadow: 4px 4px 0 4px var(--tab-active-bg);
+}
+.chrome-tab-active::after {
+  right: -10px;
+  border-bottom-left-radius: 10px;
+  box-shadow: -4px 4px 0 4px var(--tab-active-bg);
+}
+
+/* docx-preview styling adjustments */
+.docx-wrapper-custom .docx-wrapper {
+  background: transparent !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.docx-wrapper-custom .docx-wrapper > section.docx {
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12) !important;
+  margin-bottom: 0 !important;
+  border-radius: 3px;
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+.dark .docx-wrapper-custom .docx-wrapper > section.docx {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Cursors */
+.cursor-textbox {
+  cursor: text;
+}
+.cursor-pen {
+  cursor: crosshair;
+}
+.cursor-eraser {
+  cursor: cell;
+}
+
+/* 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1100px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Print support */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html,
+  #root {
+    background: white !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .print-flow {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
