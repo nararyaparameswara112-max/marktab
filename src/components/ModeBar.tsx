@@ -16,6 +16,7 @@ interface ModeBarProps {
 const MODES: Array<{
   id: AppMode;
   label: string;
+  shortLabel: string;
   desc: string;
   icon: React.FC<{ className?: string }>;
   activeClass: string;
@@ -23,6 +24,7 @@ const MODES: Array<{
   {
     id: 'annotate',
     label: 'Annotate & Check',
+    shortLabel: 'Annotate',
     desc: 'Word boxes, mouse writing & ✓ / ✗ checking',
     icon: PenTool,
     activeClass: 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900',
@@ -30,6 +32,7 @@ const MODES: Array<{
   {
     id: 'quiz',
     label: 'AI Quiz Mode',
+    shortLabel: 'Quiz',
     desc: 'Analyze this PDF & generate practice questions',
     icon: HelpCircle,
     activeClass: 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm',
@@ -37,6 +40,7 @@ const MODES: Array<{
   {
     id: 'study',
     label: 'Study Guide Mode',
+    shortLabel: 'Guide',
     desc: 'Turn this PDF into exam study notes & flashcards',
     icon: BookOpen,
     activeClass: 'bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-sm',
@@ -54,9 +58,9 @@ export const ModeBar: React.FC<ModeBarProps> = ({
   onUploadClick,
 }) => {
   return (
-    <div className="no-print flex h-[40px] w-full shrink-0 items-center justify-between gap-2 border-b border-slate-200/90 bg-white px-3 dark:border-slate-700/70 dark:bg-[#1e2530]">
+    <div className="no-print flex min-h-[40px] w-full shrink-0 items-center justify-between gap-2 overflow-x-auto border-b border-slate-200/90 bg-white px-2.5 py-1 no-scrollbar dark:border-slate-700/70 dark:bg-[#1e2530] sm:px-3">
       {/* Left: Segmented 3-Mode Switcher */}
-      <div className="flex items-center gap-1 rounded-xl bg-slate-100/90 p-0.5 dark:bg-slate-800/90">
+      <div className="flex shrink-0 items-center gap-1 rounded-xl bg-slate-100/90 p-0.5 dark:bg-slate-800/90">
         {MODES.map((m) => {
           const Icon = m.icon;
           const active = mode === m.id;
@@ -69,14 +73,15 @@ export const ModeBar: React.FC<ModeBarProps> = ({
               type="button"
               title={m.desc}
               onClick={() => onModeChange(m.id)}
-              className={`relative flex h-7 items-center gap-1.5 rounded-[9px] px-3 text-[12px] font-semibold transition ${
+              className={`relative flex h-7 items-center gap-1.5 rounded-[9px] px-2.5 text-[11.5px] font-semibold transition sm:px-3 sm:text-[12px] ${
                 active
                   ? m.activeClass
                   : 'text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
-              <span className="whitespace-nowrap">{m.label}</span>
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="whitespace-nowrap sm:hidden">{m.shortLabel}</span>
+              <span className="hidden whitespace-nowrap sm:inline">{m.label}</span>
               {hasSavedDot && (
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
