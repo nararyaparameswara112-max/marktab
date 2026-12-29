@@ -73,8 +73,29 @@ export const DocumentPane: React.FC<DocumentPaneProps> = ({
   const pageCanvasRefs = useRef<Record<number, HTMLCanvasElement | null>>({});
   const docxHostRef = useRef<HTMLDivElement>(null);
   const [docxSize, setDocxSize] = useState<PageSize>({ width: BASE_PAGE_WIDTH, height: 1030 });
+  const [viewportWidth, setViewportWidth] = useState<number>(
+    typeof window !== 'undefined' ? window.innerWidth : BASE_PAGE_WIDTH
+  );
 
-  const renderWidth = Math.round(BASE_PAGE_WIDTH * tab.zoom);
+  // Measure scroll pane width so pages automatically fit phones & tablets without clipping!
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const updateWidth = () => {
+      if (el.clientWidth > 0) setViewportWidth(el.clientWidth);
+    };
+    updateWidth();
+    const ro = new ResizeObserver(updateWidth);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const horizontalPadding = viewportWidth < 640 ? 20 : 48;
+  const fitBaseWidth = Math.min(
+    BASE_PAGE_WIDTH,
+    Math.max(260, viewportWidth - horizontalPadding)
+  );
+  const renderWidth = Math.round(fitBaseWidth * tab.zoom);
 
   // Load binary file data from IndexedDB for uploaded documents
   useEffect(() => {
@@ -426,7 +447,7 @@ export const DocumentPane: React.FC<DocumentPaneProps> = ({
       {/* Document Scroll Stage */}
       <div
         ref={scrollRef}
-        className="flex-1 overflow-auto px-6 py-6"
+        className="flex-1 overflow-auto px-2.5 py-3 sm:px-6 sm:py-6"
       >
         {loading && (
           <div className="flex h-64 flex-col items-center justify-center gap-2 text-slate-500">
