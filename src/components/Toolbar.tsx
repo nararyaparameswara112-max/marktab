@@ -272,9 +272,9 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         </div>
       </div>
 
-      {/* Center: Page & Zoom */}
+      {/* Center: Page & Zoom (visible on both mobile & desktop!) */}
       {activeTab && (
-        <div className="hidden items-center gap-1.5 rounded-xl bg-slate-100/80 px-1.5 py-0.5 dark:bg-slate-800/70 md:flex">
+        <div className="flex items-center gap-1 rounded-xl bg-slate-100/80 px-1 py-0.5 dark:bg-slate-800/70">
           {activeTab.pageCount > 1 && (
             <>
               <button
@@ -286,8 +286,8 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
-              <span className="min-w-[44px] text-center text-[11.5px] font-medium tabular-nums text-slate-700 dark:text-slate-200">
-                {activeTab.currentPage} / {activeTab.pageCount}
+              <span className="min-w-[40px] text-center text-[11px] font-medium tabular-nums text-slate-700 dark:text-slate-200 sm:min-w-[44px] sm:text-[11.5px]">
+                {activeTab.currentPage}/{activeTab.pageCount}
               </span>
               <button
                 type="button"
@@ -298,13 +298,13 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
-              <div className="mx-1 h-4 w-px bg-slate-300/70 dark:bg-slate-600/70" />
+              <div className="mx-0.5 h-4 w-px bg-slate-300/70 dark:bg-slate-600/70" />
             </>
           )}
 
           <button
             type="button"
-            onClick={() => onZoomChange(Math.max(0.6, Number((activeTab.zoom - 0.15).toFixed(2))))}
+            onClick={() => onZoomChange(Math.max(0.5, Number((activeTab.zoom - 0.15).toFixed(2))))}
             title="Zoom out"
             className="flex h-7 w-6 items-center justify-center rounded-lg text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-700"
           >
@@ -313,14 +313,14 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           <button
             type="button"
             onClick={() => onZoomChange(1)}
-            title="Reset zoom to 100%"
-            className="min-w-[44px] rounded-md px-1 py-0.5 text-center text-[11.5px] font-medium tabular-nums text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-700"
+            title="Reset zoom to fit screen"
+            className="min-w-[38px] rounded-md px-1 py-0.5 text-center text-[11px] font-medium tabular-nums text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-700 sm:min-w-[44px] sm:text-[11.5px]"
           >
             {Math.round(activeTab.zoom * 100)}%
           </button>
           <button
             type="button"
-            onClick={() => onZoomChange(Math.min(2.2, Number((activeTab.zoom + 0.15).toFixed(2))))}
+            onClick={() => onZoomChange(Math.min(2.5, Number((activeTab.zoom + 0.15).toFixed(2))))}
             title="Zoom in"
             className="flex h-7 w-6 items-center justify-center rounded-lg text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-700"
           >
