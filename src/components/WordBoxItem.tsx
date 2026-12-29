@@ -132,7 +132,8 @@ export const WordBoxItem: React.FC<WordBoxItemProps> = ({
             ? 'border-indigo-500 bg-white/95 shadow-[0_0_0_3px_rgba(99,102,241,0.14)]'
             : 'border-indigo-400/55 bg-indigo-50/40 hover:border-indigo-500/80 hover:bg-white/85';
 
-  const scaledFont = Math.max(10, Math.round((box.fontSize || 14) * zoom));
+  const widthScale = containerWidth > 0 ? containerWidth / 794 : zoom;
+  const scaledFont = Math.max(9, Math.round((box.fontSize || 14) * widthScale));
 
   return (
     <div
@@ -181,8 +182,8 @@ export const WordBoxItem: React.FC<WordBoxItemProps> = ({
             }
           }}
           placeholder="Type answer..."
-          style={{ fontSize: `${scaledFont}px`, lineHeight: 1.25 }}
-          className="h-full w-full resize-none rounded-lg bg-transparent px-2.5 py-1.5 font-medium text-slate-900 placeholder:text-slate-400/80 focus:outline-none"
+          style={{ fontSize: `${scaledFont}px`, lineHeight: 1.2 }}
+          className="h-full w-full resize-none rounded-lg bg-transparent px-1.5 py-1 font-medium text-slate-900 placeholder:text-slate-400/80 focus:outline-none sm:px-2.5 sm:py-1.5"
         />
       ) : (
         <div className="pointer-events-none flex h-full w-full items-start justify-start p-1">
@@ -295,13 +296,13 @@ export const WordBoxItem: React.FC<WordBoxItemProps> = ({
       )}
 
       {/* Grading Status / ✓ Checkmark / ✗ Cross Badge */}
-      <div className="pointer-events-auto absolute -right-4 top-1/2 z-40 -translate-y-1/2">
+      <div className="pointer-events-auto absolute -right-2.5 top-1/2 z-40 -translate-y-1/2 sm:-right-4">
         {box.grading && (
           <div
             title="Checking with AI..."
-            className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white shadow-md"
+            className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white shadow-md sm:h-7 sm:w-7"
           >
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <Loader2 className="h-3 w-3 animate-spin sm:h-3.5 sm:w-3.5" />
           </div>
         )}
 
@@ -313,9 +314,9 @@ export const WordBoxItem: React.FC<WordBoxItemProps> = ({
               setPopoverOpen((p) => !p);
             }}
             title={box.error}
-            className="animate-shake-x flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-orange-500 text-white shadow-md transition hover:scale-110"
+            className="animate-shake-x flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-orange-500 text-white shadow-md transition hover:scale-110 sm:h-7 sm:w-7"
           >
-            <AlertCircle className="h-4 w-4" strokeWidth={2.5} />
+            <AlertCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.5} />
           </button>
         )}
 
@@ -328,7 +329,7 @@ export const WordBoxItem: React.FC<WordBoxItemProps> = ({
             }}
             title="Click to view AI feedback"
             className={[
-              'animate-pop-in flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-white shadow-md transition hover:scale-110',
+              'animate-pop-in flex h-6 w-6 items-center justify-center rounded-full border-2 border-white text-white shadow-md transition hover:scale-110 sm:h-7 sm:w-7',
               verdict === 'correct'
                 ? 'bg-emerald-500 shadow-emerald-500/35'
                 : verdict === 'partial'
@@ -336,9 +337,9 @@ export const WordBoxItem: React.FC<WordBoxItemProps> = ({
                   : 'bg-rose-500 shadow-rose-500/35',
             ].join(' ')}
           >
-            {verdict === 'correct' && <Check className="h-4 w-4" strokeWidth={3.4} />}
-            {verdict === 'incorrect' && <X className="h-4 w-4" strokeWidth={3.4} />}
-            {verdict === 'partial' && <Minus className="h-4 w-4" strokeWidth={3.4} />}
+            {verdict === 'correct' && <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={3.4} />}
+            {verdict === 'incorrect' && <X className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={3.4} />}
+            {verdict === 'partial' && <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={3.4} />}
           </button>
         )}
       </div>
