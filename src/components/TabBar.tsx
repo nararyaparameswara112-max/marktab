@@ -93,7 +93,7 @@ export const TabBar: React.FC<TabBarProps> = ({
 
   return (
     <header
-      className="no-print flex h-[44px] w-full shrink-0 select-none items-end justify-between gap-2 bg-[#dfe5ee] px-2 pt-1.5 dark:bg-[#10141a]"
+      className="no-print flex min-h-[44px] w-full shrink-0 select-none items-end justify-between gap-1.5 bg-[#dfe5ee] px-1.5 pt-[max(env(safe-area-inset-top,0px),6px)] dark:bg-[#10141a] sm:gap-2 sm:px-2"
       style={{ '--tab-active-bg': tabActiveBg } as React.CSSProperties}
     >
       {/* Left: Brand mark + Chrome-style tabs */}
@@ -165,7 +165,7 @@ export const TabBar: React.FC<TabBarProps> = ({
                 onClick={() => onSelectTab(tab.id)}
                 title={tab.name}
                 className={[
-                  'group relative flex h-[34px] max-w-[220px] min-w-[116px] shrink-0 cursor-pointer items-center gap-2 rounded-t-[10px] px-3 text-[12.5px] transition-all duration-150',
+                  'group relative flex h-[34px] max-w-[180px] min-w-[84px] shrink-0 cursor-pointer items-center gap-1.5 rounded-t-[10px] px-2 text-[12px] transition-all duration-150 sm:max-w-[220px] sm:min-w-[116px] sm:gap-2 sm:px-3 sm:text-[12.5px]',
                   isFocusedTab
                     ? 'chrome-tab-active z-20 bg-white font-semibold text-slate-900 dark:bg-[#1e2530] dark:text-slate-50'
                     : isPrimary || isSecondary
